@@ -29,6 +29,7 @@ delivery: email
 # Sources. Each one is checked once a day. If one is down, the others
 # still work. To add a site, copy a line and change the url.
 # kind: rss | reddit | wp_json | gamerpower
+# (Reddit sources are switched off: Reddit blocks GitHub's servers.)
 # ------------------------------------------------------------------
 sources:
   # --- Sweepstakes & competitions (mostly USA) ---
@@ -40,12 +41,12 @@ sources:
      url: "https://www.dragonblogger.com/category/contests/feed/"}
   - {name: "Mom and More Giveaways", kind: rss, type: competition, country: US,
      url: "https://momandmore.com/category/current-giveaways/feed"}
-  - {name: "Reddit r/sweepstakes", kind: reddit, type: competition, url: "sweepstakes"}
+  #   - {name: "Reddit r/sweepstakes", kind: reddit, type: competition, url: "sweepstakes"}
 
   # --- Worldwide / international giveaways ---
   - {name: "Giveaway Base", kind: rss, type: competition,
      url: "https://giveawaybase.com/feed/"}
-  - {name: "Reddit r/giveaways", kind: reddit, type: competition, url: "giveaways"}
+  #   - {name: "Reddit r/giveaways", kind: reddit, type: competition, url: "giveaways"}
 
   # --- UK & Canada ---
   - {name: "Latest Free Stuff (UK)", kind: rss, type: freebie, country: UK,
@@ -62,12 +63,12 @@ sources:
      url: "https://www.heyitsfree.net/feed/"}
   - {name: "The Freebie Guy", kind: rss, type: freebie, country: US,
      url: "https://thefreebieguy.com/feed/"}
-  - {name: "Reddit r/freebies", kind: reddit, type: freebie, url: "freebies"}
+  #   - {name: "Reddit r/freebies", kind: reddit, type: freebie, url: "freebies"}
 
   # --- Free games (worldwide, with end dates) ---
   - {name: "GamerPower", kind: gamerpower, type: free game, country: Worldwide,
      url: "https://www.gamerpower.com/api/giveaways"}
-  - {name: "Reddit r/FreeGameFindings", kind: reddit, type: free game, country: Worldwide,
+  #   - {name: "Reddit r/FreeGameFindings", kind: reddit, type: free game, country: Worldwide,
      url: "FreeGameFindings"}
 
 # ------------------------------------------------------------------

@@ -491,7 +491,8 @@ def main() -> int:
         print("  source error:", err)
 
     if args.dry_run:
-        print(f"Dry run: digest written to {DIGEST_HTML}")
+        print(f"Dry run: digest written to {DIGEST_HTML}\n")
+        print(text)
         return 0
 
     subject = f"🎁 {total} new giveaways - {TODAY:%a %d %b}"
