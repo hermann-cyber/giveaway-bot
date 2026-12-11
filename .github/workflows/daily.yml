@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 23 * * *"   # 23:00 UTC = 7:00 AM in Perth
   workflow_dispatch:        # lets you press "Run workflow" to test any time
+    inputs:
+      dry_run:
+        description: "Test only: find giveaways but don't send or remember them"
+        type: boolean
+        default: false
 
 permissions:
   contents: write           # so the bot can remember what it already sent
@@ -31,9 +36,9 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python bot.py
+        run: python bot.py ${{ inputs.dry_run && '--dry-run' || '' }}
       - name: Save the list of already-sent giveaways
-        if: always()
+        if: always() && !inputs.dry_run
         run: |
           git config user.name "giveaway-bot"
           git config user.email "giveaway-bot@users.noreply.github.com"
