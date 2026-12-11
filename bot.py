@@ -366,13 +366,25 @@ def sort_key(it: Item):
     return (it.end_date or dt.date.max, it.title.lower())
 
 
+TYPE_ORDER = {"competition": 0, "freebie": 1, "free game": 2}
+
+
 def build_groups(items: list[Item], cfg: dict) -> dict[str, list[Item]]:
+    """Sections by country; inside each, competitions first, then freebies, then games.
+    Each type has its own cap so one busy source can't crowd out the rest.
+    Anything over the cap isn't marked as sent, so it shows up another day."""
     home = set(cfg["home_countries"])
+    caps = cfg.get("max_per_type", {"competition": 20, "freebie": 12, "free game": 12})
+    counts: dict[tuple[str, str], int] = {}
     groups: dict[str, list[Item]] = {g: [] for g in GROUP_ORDER}
     for it in sorted(items, key=sort_key):
-        g = groups[group_of(it, home)]
-        if len(g) < cfg.get("max_per_section", 30):
-            g.append(it)
+        sec = group_of(it, home)
+        n = counts.get((sec, it.type), 0)
+        if n < caps.get(it.type, 12):
+            counts[(sec, it.type)] = n + 1
+            groups[sec].append(it)
+    for g in groups.values():
+        g.sort(key=lambda it: (TYPE_ORDER.get(it.type, 9), sort_key(it)))
     return {g: v for g, v in groups.items() if v}
 
 

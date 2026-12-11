@@ -21,9 +21,12 @@ include_types: [competition, freebie, free game]
 # Skip anything posted more than this many days ago (when no closing date is known).
 max_age_days: 4
 
-# Most items per section (Open to you, USA, UK...). Keeps the email readable.
-# Extra ones aren't lost: they show up the next day.
-max_per_section: 30
+# Most items of each kind per section (Open to you, USA, UK...).
+# Keeps the email readable. Extra ones aren't lost: they show up the next day.
+max_per_type:
+  competition: 20
+  freebie: 12
+  free game: 12
 
 # How to send the digest: email, telegram, or both (email,telegram).
 # The passwords/tokens are NOT stored here; they go in GitHub "Secrets".
