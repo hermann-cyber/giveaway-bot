@@ -198,7 +198,7 @@ def fetch_wp_json(src: dict) -> list[Item]:
             summary=body,
             published=to_date(p.get("date")),
             end_date=to_date(p.get("end_date")),
-            prize=strip_html(str(p.get("fst_prize") or "")),
+            prize=p["fst_prize"] if isinstance(p.get("fst_prize"), str) else "",
         ))
     return items
 
@@ -248,6 +248,10 @@ def is_scam(item: Item, cfg: dict) -> str | None:
     for w in cfg.get("block_words", []):
         if re.search(r"(?<![a-z])" + re.escape(w.lower()) + r"(?![a-z])", text):
             return f"blocked word '{w}'"
+    if item.type == "freebie":
+        for w in cfg.get("freebie_block_words", []):
+            if w.lower() in text:
+                return f"not free: '{w}'"
     host = urlparse(item.link).netloc.lower().removeprefix("www.")
     if not item.link.startswith(("http://", "https://")):
         return "bad link"
@@ -352,10 +356,11 @@ def sort_key(it: Item):
 
 def build_groups(items: list[Item], cfg: dict) -> dict[str, list[Item]]:
     home = set(cfg["home_countries"])
-    items = sorted(items, key=sort_key)[: cfg["max_items"]]
     groups: dict[str, list[Item]] = {g: [] for g in GROUP_ORDER}
-    for it in items:
-        groups[group_of(it, home)].append(it)
+    for it in sorted(items, key=sort_key):
+        g = groups[group_of(it, home)]
+        if len(g) < cfg.get("max_per_section", 30):
+            g.append(it)
     return {g: v for g, v in groups.items() if v}
 
 

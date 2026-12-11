@@ -18,8 +18,9 @@ include_types: [competition, freebie, free game]
 # Skip anything posted more than this many days ago (when no closing date is known).
 max_age_days: 4
 
-# Most items to put in one daily digest (keeps the email readable).
-max_items: 80
+# Most items per section (Open to you, USA, UK...). Keeps the email readable.
+# Extra ones aren't lost: they show up the next day.
+max_per_section: 30
 
 # How to send the digest: email, telegram, or both (email,telegram).
 # The passwords/tokens are NOT stored here; they go in GitHub "Secrets".
@@ -102,6 +103,21 @@ block_words:
   - "sweeps casino"
   - "no deposit bonus"
   - "survey for cash"
+
+# Freebie posts with these words are usually sales or coupons, not free.
+freebie_block_words:
+  - "% off"
+  - " sale"
+  - "sale!"
+  - coupon
+  - "promo code"
+  - "only $"
+  - "just $"
+  - bogo
+  - "buy one"
+  - "for $"
+  - cashback
+  - rebate
 
 # Link shorteners hide where a link really goes, so they're blocked.
 block_domains:
