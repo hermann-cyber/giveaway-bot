@@ -1,0 +1,116 @@
+# ------------------------------------------------------------------
+# Giveaway Finder settings. You can edit this file on GitHub any time.
+# Lines starting with # are notes and are ignored.
+# ------------------------------------------------------------------
+
+# Countries you can legally enter from. Giveaways open to these
+# (or "Worldwide") are shown first, under "Open to you".
+# Codes: US, UK, CA, AU, NZ, IE, IN, Worldwide
+home_countries: [AU, Worldwide]
+
+# Which countries' giveaways to include at all.
+# "Unknown" = the listing didn't say; check the rules before entering.
+include_countries: [US, UK, CA, AU, NZ, IE, Worldwide, Unknown]
+
+# What kinds of things to include.
+include_types: [competition, freebie, free game]
+
+# Skip anything posted more than this many days ago (when no closing date is known).
+max_age_days: 4
+
+# Most items to put in one daily digest (keeps the email readable).
+max_items: 80
+
+# How to send the digest: email, telegram, or both (email,telegram).
+# The passwords/tokens are NOT stored here; they go in GitHub "Secrets".
+delivery: email
+
+# ------------------------------------------------------------------
+# Sources. Each one is checked once a day. If one is down, the others
+# still work. To add a site, copy a line and change the url.
+# kind: rss | reddit | wp_json | gamerpower
+# ------------------------------------------------------------------
+sources:
+  # --- Sweepstakes & competitions (mostly USA) ---
+  - {name: "Free Stuff Times - Sweepstakes", kind: wp_json, type: competition, country: US,
+     url: "https://www.freestufftimes.com/contests/wp-json/wp/v2/posts?per_page=50"}
+  - {name: "Contest Corner", kind: rss, type: competition, country: US,
+     url: "https://www.contest-corner.com/feed/"}
+  - {name: "Dragon Blogger Contests", kind: rss, type: competition,
+     url: "https://www.dragonblogger.com/category/contests/feed/"}
+  - {name: "Mom and More Giveaways", kind: rss, type: competition, country: US,
+     url: "https://momandmore.com/category/current-giveaways/feed"}
+  - {name: "Reddit r/sweepstakes", kind: reddit, type: competition, url: "sweepstakes"}
+
+  # --- Worldwide / international giveaways ---
+  - {name: "Giveaway Base", kind: rss, type: competition,
+     url: "https://giveawaybase.com/feed/"}
+  - {name: "Reddit r/giveaways", kind: reddit, type: competition, url: "giveaways"}
+
+  # --- UK & Canada ---
+  - {name: "Latest Free Stuff (UK)", kind: rss, type: freebie, country: UK,
+     url: "https://www.latestfreestuff.co.uk/feed/"}
+  - {name: "Canadian Free Stuff", kind: rss, type: freebie, country: CA,
+     url: "https://www.canadianfreestuff.com/feed/"}
+
+  # --- Australia ---
+  - {name: "OzBargain Freebies", kind: rss, type: freebie, country: AU,
+     url: "https://www.ozbargain.com.au/freebies/feed"}
+
+  # --- Free stuff / samples (USA) ---
+  - {name: "Hey It's Free", kind: rss, type: freebie, country: US,
+     url: "https://www.heyitsfree.net/feed/"}
+  - {name: "The Freebie Guy", kind: rss, type: freebie, country: US,
+     url: "https://thefreebieguy.com/feed/"}
+  - {name: "Reddit r/freebies", kind: reddit, type: freebie, url: "freebies"}
+
+  # --- Free games (worldwide, with end dates) ---
+  - {name: "GamerPower", kind: gamerpower, type: free game, country: Worldwide,
+     url: "https://www.gamerpower.com/api/giveaways"}
+  - {name: "Reddit r/FreeGameFindings", kind: reddit, type: free game, country: Worldwide,
+     url: "FreeGameFindings"}
+
+# ------------------------------------------------------------------
+# Scam filter. Anything containing these words is dropped.
+# ------------------------------------------------------------------
+block_words:
+  - crypto
+  - airdrop
+  - bitcoin
+  - nft
+  - "cash app"
+  - cashapp
+  - venmo
+  - zelle
+  - "pay shipping"
+  - "shipping fee"
+  - "processing fee"
+  - "pay to enter"
+  - "purchase required"
+  - "dm me"
+  - "message me on"
+  - whatsapp
+  - "telegram me"
+  - "gift card generator"
+  - "free robux"
+  - "free v-bucks"
+  - "sugar daddy"
+  - "onlyfans"
+  - "casino"
+  - "sweepstakes casino"
+  - "sweeps casino"
+  - "no deposit bonus"
+  - "survey for cash"
+
+# Link shorteners hide where a link really goes, so they're blocked.
+block_domains:
+  - bit.ly
+  - tinyurl.com
+  - t.co
+  - cutt.ly
+  - shorturl.at
+  - rb.gy
+  - is.gd
+  - linktr.ee
+  - t.me
+  - wa.me
