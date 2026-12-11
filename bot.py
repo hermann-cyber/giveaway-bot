@@ -54,6 +54,7 @@ class Item:
     end_date: dt.date | None = None
     countries: set[str] = field(default_factory=set)
     prize: str = ""
+    local_state: list[str] | None = None
 
     @property
     def key(self) -> str:
@@ -230,8 +231,16 @@ FETCHERS = {"rss": fetch_rss, "reddit": fetch_reddit, "wp_json": fetch_wp_json, 
 # ----------------------------------------------------------------------------
 # Pipeline
 # ----------------------------------------------------------------------------
-def enrich(item: Item, src: dict) -> None:
+COMP_WORDS = re.compile(r"\b(win|winners?|contest|giveaway|sweepstakes|competition|prize draw|instant win)\b", re.I)
+
+
+def enrich(item: Item, src: dict, cfg: dict | None = None) -> None:
     text = f"{item.title} {item.summary}"
+    if item.type == "freebie" and COMP_WORDS.search(item.title):
+        item.type = "competition"
+    state = re.match(r"\s*\[(NSW|VIC|QLD|SA|WA|TAS|ACT|NT)(?:[/,\s]+[A-Z]+)*\]", item.title)
+    if state and cfg and cfg.get("au_state"):
+        item.local_state = re.findall(r"[A-Z]+", state.group(0))
     uk = src.get("country") in {"UK", "AU", "NZ", "IE"}
     if not item.end_date:
         item.end_date = find_end_date(text, uk_style=uk)
@@ -265,6 +274,9 @@ def keep(item: Item, cfg: dict, log: dict) -> bool:
     if not item.title or not item.link:
         return False
     if item.type not in cfg["include_types"]:
+        return False
+    if item.local_state and cfg.get("au_state") and cfg["au_state"] not in item.local_state:
+        log["country"] += 1  # in-store freebie in another Australian state
         return False
     reason = is_scam(item, cfg)
     if reason:
@@ -308,7 +320,7 @@ def collect(cfg: dict) -> tuple[list[Item], dict]:
         log["fetched"] += len(raw)
         print(f"  {src['name']}: {len(raw)} items")
         for it in raw:
-            enrich(it, src)
+            enrich(it, src, cfg)
             if not keep(it, cfg, log):
                 continue
             if it.key in seen or it.key in keys or it.title_key in titles:

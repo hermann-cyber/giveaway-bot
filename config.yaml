@@ -8,6 +8,9 @@
 # Codes: US, UK, CA, AU, NZ, IE, IN, Worldwide
 home_countries: [AU, Worldwide]
 
+# Your Australian state. In-store freebies for other states are skipped.
+au_state: WA
+
 # Which countries' giveaways to include at all.
 # "Unknown" = the listing didn't say; check the rules before entering.
 include_countries: [US, UK, CA, AU, NZ, IE, Worldwide, Unknown]
@@ -103,6 +106,12 @@ block_words:
   - "sweeps casino"
   - "no deposit bonus"
   - "survey for cash"
+  - "surveys"
+  - "playing games"
+  - "free cash"
+  - "earn cash"
+  - "earn money"
+  - "paypal cash"
 
 # Freebie posts with these words are usually sales or coupons, not free.
 freebie_block_words:
