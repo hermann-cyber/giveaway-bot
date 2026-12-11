@@ -1,6 +1,6 @@
 # Daily Giveaway Finder
 
-Every morning at 7:00 AM Perth time this bot checks 15 giveaway, competition,
+Every morning at 7:00 AM Perth time this bot checks 25 giveaway, competition,
 freebie and free-game sources (USA, UK, Canada, Australia and worldwide), throws
 out scams, expired and already-seen ones, and sends you **one digest**.
 

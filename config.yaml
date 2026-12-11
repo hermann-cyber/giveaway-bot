@@ -45,11 +45,21 @@ sources:
      url: "https://www.dragonblogger.com/category/contests/feed/"}
   - {name: "Mom and More Giveaways", kind: rss, type: competition, country: US,
      url: "https://momandmore.com/category/current-giveaways/feed"}
+  - {name: "Sweepstakes Bible", kind: rss, type: competition, country: US,
+     url: "https://www.sweepstakesbible.com/feed"}
+  - {name: "Online-Sweepstakes", kind: rss, type: competition, country: US,
+     url: "https://www.online-sweepstakes.com/rss"}
+  - {name: "Sweeties Sweeps", kind: rss, type: competition, country: US,
+     url: "https://www.sweetiessweeps.com/feed"}
+  - {name: "The Review Wire Giveaways", kind: rss, type: competition, country: US,
+     url: "https://thereviewwire.com/category/current-giveaways/feed/"}
   #   - {name: "Reddit r/sweepstakes", kind: reddit, type: competition, url: "sweepstakes"}
 
   # --- Worldwide / international giveaways ---
   - {name: "Giveaway Base", kind: rss, type: competition,
      url: "https://giveawaybase.com/feed/"}
+  - {name: "Giveaway Base (page 2)", kind: rss, type: competition,
+     url: "https://www.giveawaybase.com/feed/?paged=2"}
   #   - {name: "Reddit r/giveaways", kind: reddit, type: competition, url: "giveaways"}
 
   # --- UK & Canada ---
@@ -57,21 +67,37 @@ sources:
      url: "https://www.latestfreestuff.co.uk/feed/"}
   - {name: "Canadian Free Stuff", kind: rss, type: freebie, country: CA,
      url: "https://www.canadianfreestuff.com/feed/"}
+  - {name: "Contest Canada", kind: rss, type: competition, country: CA,
+     url: "https://www.contestcanada.net/feed/"}
 
   # --- Australia ---
   - {name: "OzBargain Freebies", kind: rss, type: freebie, country: AU,
      url: "https://www.ozbargain.com.au/freebies/feed"}
+  - {name: "OzBargain Competitions", kind: rss, type: competition, country: AU,
+     url: "https://www.ozbargain.com.au/competition/feed"}
 
   # --- Free stuff / samples (USA) ---
   - {name: "Hey It's Free", kind: rss, type: freebie, country: US,
      url: "https://www.heyitsfree.net/feed/"}
   - {name: "The Freebie Guy", kind: rss, type: freebie, country: US,
      url: "https://thefreebieguy.com/feed/"}
+  - {name: "I Love Free Things", kind: rss, type: freebie, country: US,
+     url: "https://ilft.com/rss"}
+  - {name: "Free Stuff Times - Freebies", kind: rss, type: freebie, country: US,
+     url: "https://www.freestufftimes.com/feed"}
   #   - {name: "Reddit r/freebies", kind: reddit, type: freebie, url: "freebies"}
 
   # --- Free games (worldwide, with end dates) ---
   - {name: "GamerPower", kind: gamerpower, type: free game, country: Worldwide,
      url: "https://www.gamerpower.com/api/giveaways"}
+  - {name: "Free Games Finders (Steam group)", kind: rss, type: free game, country: Worldwide,
+     url: "https://steamcommunity.com/groups/freegamesfinders/rss/"}
+  - {name: "Indie Game Bundles - Free", kind: rss, type: free game, country: Worldwide,
+     url: "https://www.indiegamebundles.com/category/free/feed/"}
+  - {name: "Game Giveaway of the Day", kind: rss, type: free game, country: Worldwide,
+     url: "https://feeds.feedburner.com/GameGiveawayOfTheDay"}
+  - {name: "Giveaway of the Day (free software)", kind: rss, type: freebie, country: Worldwide,
+     url: "https://feeds.feedburner.com/giveawayoftheday/feed"}
   #   - {name: "Reddit r/FreeGameFindings", kind: reddit, type: free game, country: Worldwide,
   #    url: "FreeGameFindings"}
 
