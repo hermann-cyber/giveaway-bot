@@ -69,7 +69,7 @@ sources:
   - {name: "GamerPower", kind: gamerpower, type: free game, country: Worldwide,
      url: "https://www.gamerpower.com/api/giveaways"}
   #   - {name: "Reddit r/FreeGameFindings", kind: reddit, type: free game, country: Worldwide,
-     url: "FreeGameFindings"}
+  #    url: "FreeGameFindings"}
 
 # ------------------------------------------------------------------
 # Scam filter. Anything containing these words is dropped.
